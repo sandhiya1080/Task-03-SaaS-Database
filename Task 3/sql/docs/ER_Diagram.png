@@ -1,0 +1,30 @@
+Table companies {
+  company_id int [pk, increment]
+  company_name varchar(100) [not null, unique]
+}
+
+Table students {
+  student_id int [pk, increment]
+  student_name varchar(100) [not null]
+  email varchar(150) [not null, unique]
+}
+
+Table internships {
+  internship_id int [pk, increment]
+  company_id int [not null]
+  internship_title varchar(150) [not null]
+  start_date date [not null]
+  end_date date [not null]
+}
+
+Table applications {
+  application_id int [pk, increment]
+  student_id int [not null]
+  internship_id int [not null]
+  application_status varchar(20) [not null]
+  applied_at timestamp
+}
+
+Ref: companies.company_id < internships.company_id
+Ref: students.student_id < applications.student_id
+Ref: internships.internship_id < applications.internship_id

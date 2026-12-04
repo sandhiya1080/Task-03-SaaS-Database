@@ -1,0 +1,41 @@
+
+PROJECT: Multi-Tenant SaaS Management System
+
+NORMALIZATION: THIRD NORMAL FORM (3NF)
+
+1. First Normal Form (1NF)
+All tables contain atomic values.
+Each table has a primary key.
+There are no repeating groups.
+
+2. Second Normal Form (2NF)
+All non-key attributes depend on the complete primary key.
+Separate tables are used to avoid partial dependencies.
+
+3. Third Normal Form (3NF)
+All non-key attributes depend only on the primary key.
+There are no transitive dependencies.
+Tenant, user, project, role and task information are stored separately.
+
+RELATIONSHIPS
+
+1. Tenants to Users - One to Many
+2. Tenants to Projects - One to Many
+3. Users to User Profiles - One to One
+4. Users to Projects - Many to Many
+5. Projects to Tasks - One to Many
+
+CONSTRAINTS
+
+Primary Key
+Foreign Key
+Unique
+Not Null
+Check
+On Delete Cascade
+On Update Cascade
+
+RESULT:
+The database schema is designed to follow
+Third Normal Form (3NF) and maintain
+referential integrity.
